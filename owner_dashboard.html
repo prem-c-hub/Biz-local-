@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Dashboard | BIZZ-LOCAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .dashboard-container {
+            padding: 3rem 10%;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            background: #f8fafc;
+        }
+
+        .dashboard-sidebar {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .dashboard-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 2rem;
+            color: var(--gray-800);
+            border-bottom: 2px solid var(--gray-100);
+            padding-bottom: 1rem;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--gray-200);
+            padding: 2.5rem;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+            background: #fafafa;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem;
+            border: 1px solid var(--gray-100);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            gap: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .product-item:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+
+        .product-item img {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-info h4 {
+            margin: 0 0 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .product-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .add-product-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            background: #fbfcfe;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--gray-100);
+        }
+
+        .form-full {
+            grid-column: span 2;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #eff6ff;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card h5 {
+            margin: 0;
+            color: #1e40af;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .stat-card p {
+            margin: 0.5rem 0 0;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+                padding: 2rem 5%;
+            }
+            .add-product-form {
+                grid-template-columns: 1fr;
+            }
+            .form-full {
+                grid-column: span 1;
+            }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.3s ease;
+            text-align: center;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #dcfce7;
+            color: #22c55e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo-container">
+            <h2 class="logo-text"><span>BIZZ</span>-<span>LOCAL</span></h2>
+            <span class="tagline">shop nearby</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="subscription.html" style="font-weight: 700; color: var(--primary);">Subscription</a></li>
+            <li id="logout"><a href="index.html" style="color: #ef4444;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar: Shop Profile -->
+        <aside class="dashboard-sidebar">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="width: 100px; height: 100px; background: #eef2ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid var(--primary);">
+                    <span style="font-size: 2.5rem;">🏪</span>
+                </div>
+                <h3 id="display-shop-name" style="margin: 0;">My Shop Name</h3>
+                <p style="font-size: 0.85rem; color: #64748b;">Business Owner Account</p>
+                <div style="display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+                    <button type="button" id="open-add-modal" style="background: var(--primary); color: white; border: none; padding: 0.75rem 2rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem; width: 100%;">➕ Add My Shop</button>
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="font-size: 0.8rem; text-transform: uppercase; color: #94a3b8;">General Description</label>
+                    <textarea placeholder="Describe your shop's mission, history, and what it stands for..." style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--gray-200); font-family: inherit; min-height: 120px;"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="font-size: 0.8rem; text-transform: uppercase; color: #94a3b8;">Shop Contact</label>
+                    <input type="text" placeholder="+91 00000 00000" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--gray-200);">
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="font-size: 0.8rem; text-transform: uppercase; color: #94a3b8;">Address</label>
+                    <input type="text" placeholder="Street name, Area, City" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--gray-200);">
+                </div>
+
+                <button type="button" class="submit-btn" style="padding: 0.9rem;">Save Changes</button>
+            </form>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+
+            <!-- Image Upload & Detail Section -->
+            <section class="card">
+                <h3>Shop Media & Context</h3>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Upload high-quality images of your storefront or interior. Add context to help customers know what to expect.</p>
+                
+                <div class="upload-zone" id="shop-image-drop">
+                    <p style="margin: 0; font-size: 1.2rem; color: var(--primary); font-weight: 600;">Drop or Click to Upload Shop Photos</p>
+                    <p style="font-size: 0.85rem; color: #94a3b8;">JPG, PNG or WEBP (Max 5MB)</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Image Context/Caption</label>
+                    <input type="text" placeholder="E.g., Our cozy seating area or Storefront view from Main St." style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--gray-200);">
+                </div>
+            </section>
+
+            <!-- Product Management -->
+            <section class="card">
+                <h3>Product Inventory</h3>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 2rem;">Showcase your products with specific pricing.</p>
+                
+                <!-- Add Product Interface -->
+                <div class="add-product-form" style="margin-bottom: 2rem;">
+                    <div class="form-full">
+                        <label>Product Name</label>
+                        <input type="text" placeholder="E.g., Fresh Organic Milk" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--gray-200);">
+                    </div>
+                    <div class="form-full">
+                        <label>Price (₹)</label>
+                        <input type="text" placeholder="₹ 0.00" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--gray-200);">
+                    </div>
+
+                    <div class="form-full" id="product-image-drop">
+                         <div class="upload-zone" style="padding: 1.5rem; border-style: solid; margin: 0;">
+                            <p style="margin: 0; font-size: 0.9rem;">+ Add Product Photo (Optional)</p>
+                         </div>
+                    </div>
+                    <div class="form-full">
+                        <button type="button" class="submit-btn" style="background: var(--gray-800);">Add to Inventory</button>
+                    </div>
+                </div>
+
+                <div id="active-inventory">
+                    <div class="product-item">
+                        <img src="" alt="🍎">
+                        <div class="product-info">
+                            <h4>Premium Red Apples</h4>
+                            <p>Fixed Price Option</p>
+                        </div>
+                        <div class="price-tag">₹180.00</div>
+                        <button style="margin-left: 1rem; color: #ef4444; border: none; background: none; cursor: pointer;">Delete</button>
+                    </div>
+                    <div class="product-item">
+                        <img src="" alt="🍯">
+                        <div class="product-info">
+                            <h4>Natural Forest Honey</h4>
+                            <p>Fixed Price Option</p>
+                        </div>
+                        <div class="price-tag">₹450.00</div>
+                        <button style="margin-left: 1rem; color: #ef4444; border: none; background: none; cursor: pointer;">Delete</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer style="padding: 4rem 10%; background: var(--gray-800); color: white; text-align: center;">
+        <p>&copy; 2026 BIZZ-LOCAL Partner Dashboard. Powered by your neighborhood.</p>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2 style="margin-top: 0; color: var(--gray-800);">Add Shop Successfully!</h2>
+            <p style="color: #64748b; margin-bottom: 2rem;">Your new shop has been registered and is now being listed within the 2km community radius.</p>
+            <button class="submit-btn" id="close-success-btn">Back to Dashboard</button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2 style="margin-top: 0; color: var(--gray-800);">Add Shop Successfully!</h2>
+            <p style="color: #64748b; margin-bottom: 2rem;">Your new shop has been registered and is now being listed within the 2km community radius.</p>
+            <button class="submit-btn" id="close-success-btn">Back to Dashboard</button>
+        </div>
+    </div>
+
+    <script>
+        // Modal logic
+        const successModal = document.getElementById('success-modal');
+        const openAddBtn = document.getElementById('open-add-modal');
+        const closeSuccessBtn = document.getElementById('close-success-btn');
+
+        openAddBtn.onclick = () => successModal.style.display = 'flex';
+        closeSuccessBtn.onclick = () => successModal.style.display = 'none';
+        
+        window.onclick = (event) => {
+            if (event.target == successModal) successModal.style.display = 'none';
+        };
+
+        // Reset initial on logout
+        document.getElementById('logout').addEventListener('click', () => {
+            localStorage.removeItem('userInitial');
+        });
+    </script>
+</body>
+</html>

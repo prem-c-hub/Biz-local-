@@ -1,0 +1,215 @@
+*{
+    margin: 0;
+    font-family: Arial;
+    border: border-box;
+    background-color:#E6D7C3;
+    font-size: 20px;
+}
+.nav-bar{
+    height: 80px;
+    width: 100%;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    box-shadow:0 2px 5px rgba(0,0,0,0.5);
+}
+.small{
+    font-weight: bolder;
+    font-family: Arial;
+}
+.logo{
+    background-color: white;
+}
+.logo a{
+    background-color: white;
+    font-size:45px;
+    font-weight: bolder;
+    font-family: 'Roboto Condensed', sans-serif;
+}
+.logo p{
+    background-color: white;
+    margin-left: 80px;
+    font-size: 22px;
+    font-family: 'Montserrat', sans-serif;
+}
+.apna{
+    color: rgb(56, 56, 198);
+    margin-left: 40px;
+}
+.bazaar{
+    color: orangered;
+}
+.text{
+    width: 30%;
+    height: 30px;
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 24px;
+    background-color: white;
+    margin-left: 20px;
+}
+.text a{
+    background-color: white;
+    font-weight: bold;
+}
+.text a:hover{
+    border: 2px solid black;
+}
+.account{
+    margin-left: 470px;
+    font-size: 30px;
+    background-color: white;
+}
+.account a{
+    background-color: white;
+}
+.bor2:hover{
+    border: 2px solid black;
+}
+.acc{
+    background-color: white;
+    height: 50px;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    margin-left: 20px;
+}
+#acc1{
+    background-color: white;
+}
+.herosection{
+    height: 2000px;
+    width: 100%;
+    background-color: #E6D7C3;
+    display: flex;
+}
+.section{
+    position: relative;
+    top: 100px;
+    display:flex;              /* makes items horizontal */
+    justify-content:center;    /* center horizontally */
+    align-items:center;        /* center vertically */
+    gap:100px;                  /* space between boxes */
+    height:500px;
+}
+
+.box2{
+    width:500px;
+    height:500px;
+    background-color: white;
+    border-radius:20px;
+    border: 3px solid #f4aa50 ;
+    /* display:flex;
+    justify-content: center; */
+    margin-bottom: 50px;
+}
+.box2 a{ 
+    background-color: white;
+}
+.box2 p{
+    background-color: white;
+}
+.box1{
+    width:800px;
+    height:500px;
+    background:#E6D7C3;
+    border-radius:10px;
+}
+.write1{
+    font-size: 70px;
+    font-weight: bold;
+    font-family: oswald;
+}
+.write2{
+    font-size: 40px;
+    color: #ff8c00;
+    font-weight: bolder;
+}
+.write3{
+    background-color:white;
+    margin-top: 10px;
+    font-size: 50px;
+    font-weight: bolder;
+    font-family: roboto;
+    margin-left: 90px;
+}
+.write4{
+    background-color: white;
+    margin-top: 20px;
+    margin-left: 20px;
+    font-size: 35px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-style: normal;
+}
+.input-box{
+    width:400px;
+    height:45px;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid black;
+    font-size:30px;
+    margin-left: 20px;
+    background-color: #f2f2f2;
+    font-style: normal;
+    margin-top: 10px;
+}
+.button1{
+    margin-left: 160px;
+    margin-top: 10px;
+    height: 50px;
+    width: 70px;
+    background-color: #E6D7C3;
+    color: black;
+    font-weight: bolder;
+    font-size: large;
+}
+.button2{
+    margin-left: 2px;
+    margin-top: 10px;
+    height: 50px;
+    width: 90px;
+    background-color: #E6D7C3;
+    font-weight: bolder;
+    font-size: large;
+}
+.write5{
+    margin-left: 160px;
+    margin-top: 30px;
+    font-size: 30px;
+    background-color: #f2f2f2;
+}
+.foot1{
+    height:3000px;
+    width:100%;
+    background-color:white;
+    margin-top:20px;
+}
+
+
+#infoone{
+    height: 500px;
+    width: 1300px;
+    position: relative;
+    top: 200px;
+    left: 200px;
+    background-color:#E6D7C3 ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    border: 5px solid black;
+}
+html{
+scroll-behavior: smooth;
+}
+#infoone p{
+    font-size: 35px;
+
+}
+.map{
+    height: 500px;
+    width: 500px;
+    background-color: #f2f2f2;
+}

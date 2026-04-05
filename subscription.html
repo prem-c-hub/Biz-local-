@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Plans | BIZZ-LOCAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .sub-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 10%;
+        }
+        .empty-state {
+            text-align: center;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo-container">
+            <h2 class="logo-text"><span>BIZZ</span>-<span>LOCAL</span></h2>
+            <span class="tagline">shop nearby</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="owner_dashboard.html">Dashboard</a></li>
+            <li id="logout"><a href="index.html" style="color: #ef4444;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <style>
+        .pricing-section {
+            padding: 4rem 10%;
+            text-align: center;
+        }
+        .pricing-header {
+            margin-bottom: 3rem;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.2);
+        }
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+        }
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 2rem;
+        }
+        .plan-price span {
+            font-size: 1rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2.5rem;
+            text-align: left;
+            flex: 1;
+        }
+        .plan-features li {
+            margin-bottom: 1rem;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .plan-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .btn-subscribe {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: var(--gray-100);
+            color: var(--gray-800);
+            transition: all 0.3s;
+            border: 1px solid var(--gray-200);
+        }
+        .btn-subscribe.primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+        .btn-subscribe.primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        @media (max-width: 992px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+        }
+    </style>
+
+    <div class="pricing-section">
+        <div class="pricing-header">
+            <h1 style="font-size: 3rem; font-weight: 800; color: var(--gray-800); margin-bottom: 1rem;">Grow Your Local Business</h1>
+            <p style="font-size: 1.25rem; color: #64748b;">Choose the right visibility plan to reach more customers around you.</p>
+        </div>
+
+        <div class="pricing-grid">
+            
+            <!-- Basic Plan -->
+            <div class="pricing-card">
+                <h3 class="plan-name">Basic Listing</h3>
+                <div class="plan-price">Free</div>
+                <ul class="plan-features">
+                    <li>Standard shop directory listing</li>
+                    <li>Basic search visibility</li>
+                    <li>Store details & contact info</li>
+                    <li>Update inventory anytime</li>
+                </ul>
+                <a href="#" class="btn-subscribe">Current Plan</a>
+            </div>
+
+            <!-- Featured Plan -->
+            <div class="pricing-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <h3 class="plan-name">Featured Listing</h3>
+                <div class="plan-price">₹199<span>/month</span></div>
+                <ul class="plan-features">
+                    <li>Rank higher in search results</li>
+                    <li>Highlighted 'Featured' badge</li>
+                    <li>Priority category placement</li>
+                    <li>Premium photo gallery tools</li>
+                </ul>
+                <a href="#" class="btn-subscribe primary">Upgrade Now</a>
+            </div>
+
+            <!-- Ad Banner Plan -->
+            <div class="pricing-card">
+                <h3 class="plan-name">Advertisement Banner</h3>
+                <div class="plan-price">₹499<span>/month</span></div>
+                <ul class="plan-features">
+                    <li>Everything in Featured</li>
+                    <li>Top-of-page huge banner ad</li>
+                    <li>Reach users across all categories</li>
+                    <li>Maximum daily impressions</li>
+                </ul>
+                <a href="#" class="btn-subscribe primary" style="background: #0f172a;">Contact Sales</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

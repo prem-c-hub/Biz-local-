@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIZZ-LOCAL | Shop Nearby</title>
+    <meta name="description" content="Discover local shops, services, and businesses nearby with BIZZ-LOCAL. Support your community and save time.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo-container">
+            <h2 class="logo-text"><span>BIZZ</span>-<span>LOCAL</span></h2>
+            <span class="tagline">shop nearby</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section with Auth -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Stay Connected to Your Neighborhood.</h1>
+            <p>BIZZ-LOCAL brings your favorite local stores and services to your fingertips. Support local businesses and discover gems right around the corner.</p>
+            <div class="cta-btns">
+                <!-- Additional CTA can go here -->
+            </div>
+        </div>
+
+        <div class="auth-container">
+            <div class="auth-card" style="max-width: 650px; width: 100%;">
+                <div class="card-header" style="text-align: center; margin-bottom: 2rem;">
+                    <h2 style="margin-bottom: 0.5rem; color: var(--gray-800);">Welcome Back</h2>
+                    <p style="color: #64748b; font-size: 1.1rem;">Please select your role to continue</p>
+                </div>
+
+                <div class="auth-columns">
+                    <!-- Customer Column -->
+                    <div class="auth-col">
+                        <h4>Customer</h4>
+                        <form class="role-form">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="customerEmail" placeholder="name@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="customerPassword" placeholder="••••••••" required>
+                            </div>
+                            <a href="main.html" id="customerLoginBtn" class="submit-btn">Login as User</a>
+                        </form>
+                        <p style="text-align: center; margin-top: 1rem; font-size: 1rem; color: #64748b;">New here? <a href="user_signup.html" style="color: var(--primary); font-weight: 600;">Sign up</a></p>
+                    </div>
+
+                    <div style="width: 1px; background: var(--gray-200); margin: 0 1rem; align-self: stretch;"></div>
+
+                    <!-- Shop Owner Column -->
+                    <div class="auth-col">
+                        <h4>Shop Owner</h4>
+                        <form class="role-form">
+                            <div class="form-group">
+                                <label>Shop Name</label>
+                                <input type="text" id="ownerShopName" placeholder="e.g. Rahul Electronics" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Business Email</label>
+                                <input type="email" id="ownerEmail" placeholder="owner@shop.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="ownerPassword" placeholder="••••••••" required>
+                            </div>
+                            <a href="owner_dashboard.html" id="ownerLoginBtn" class="submit-btn" style="background: var(--gray-800);">Login as Owner</a>
+                        </form>
+                        <p style="text-align: center; margin-top: 1rem; font-size: 1rem; color: #64748b;">Market your shop. <a href="owner_dashboard.html" style="color: var(--primary); font-weight: 600;">Register Shop</a></p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; text-align: center; border-top: 1px solid var(--gray-100); padding-top: 1.5rem;">
+                    <a href="main.html" class="guest-link">Explore Shops as Guest &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Benefits Section -->
+    <main>
+        <section id="benefits" class="section section-white">
+            <div class="section-header">
+                <h2>Benefits of Using BizLocal</h2>
+                <p>Empowering local communities by bridging the gap between customers and businesses right in your 2km vicinity.</p>
+            </div>
+
+            <div class="benefits-content">
+                <div class="benefits-text">
+                    <p>BizLocal makes it easy for users to discover shops, services, and businesses located nearby—explicitly within <b>2km</b> of where you are.</p>
+                    <p>Instead of searching across multiple platforms, users can quickly find trusted local stores in one place, ensuring you never have to travel far.</p>
+                    <p>For customers, BizLocal saves time and helps them support small businesses in their community. For shop owners, it provides an online presence that helps them reach more customers and increase visibility.</p>
+                    <p>By connecting customers and local businesses, BizLocal helps strengthen the local economy and promotes convenient shopping experience.</p>
+                </div>
+                
+                <div class="benefits-items">
+                    <div class="benefits-item">
+                        <h3>Discover Easily</h3>
+                        <p>Quick access to all local shops, services, and events in one unified interface, perfectly mapped within 2km.</p>
+                    </div>
+                    <div class="benefits-item">
+                        <h3>Save Time</h3>
+                        <p>Find what you need exactly where you are, no more wasted travel or endless scrolling.</p>
+                    </div>
+                    <div class="benefits-item">
+                        <h3>Grow Business</h3>
+                        <p>Local shop owners gain the digital presence they deserve to reach more neighbors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Features Section -->
+        <section id="features" class="section section-white">
+            <div class="section-header">
+                <h2>Powerful Features</h2>
+                <p>Everything you need to navigate your local marketplace within 2km.</p>
+            </div>
+            <div class="placeholder-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                 <!-- Features text scroll target mentioned by user -->
+                 <div style="background: #eff6ff; padding: 2rem; border-radius: 15px;">
+                    <h3>2km Proximity Search</h3>
+                    <p>Real-time location based business discovery focused on your immediate 2km radius.</p>
+                 </div>
+                 <div style="background: #eff6ff; padding: 2rem; border-radius: 15px;">
+                    <h3>Verified Reviews</h3>
+                    <p>Honest feedback from people in your neighborhood.</p>
+                 </div>
+                 <div style="background: #eff6ff; padding: 2rem; border-radius: 15px;">
+                    <h3>Local Deals</h3>
+                    <p>Exclusive offers from stores just around the corner, guaranteed within 2km.</p>
+                 </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="section section-gray">
+            <div class="section-header">
+                <h2>About BizLocal</h2>
+                <p>Our mission is to revitalize local commerce through technology within a 2km reach.</p>
+            </div>
+            <div style="text-align: center; max-width: 600px; margin: auto;">
+                <p>Founded on the belief that local businesses are the heart of every community, BIZZ-LOCAL was built to ensure they thrive in a digital world. We provide simple tools for shop owners and a delightful interface for residents to find essentials within 2km.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 4rem 10%; background: var(--gray-800); color: white; text-align: center;">
+        <div class="logo-container" style="align-items: center; margin-bottom: 2rem;">
+            <h2 class="logo-text" style="color: white;"><span style="color: #60a5fa;">BIZZ</span>-LOCAL</h2>
+            <span class="tagline" style="color: #94a3b8;">shop nearby</span>
+        </div>
+        <p>&copy; 2026 BIZZ-LOCAL. All rights reserved.</p>
+    </footer>
+
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://hwgaikqtsqkvwcwnnrtl.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh3Z2Fpa3F0c3Frdndjd25ucnRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzNzM4MzksImV4cCI6MjA5MDk0OTgzOX0.-3I7ulDT7GkxQYaf4gFbmy6km9zSDp3u0t5a_ptLBcw';
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple Fade-in animation on scroll
+        const faders = document.querySelectorAll('.section');
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                appearOnScroll.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            fader.classList.add('fade-in');
+            appearOnScroll.observe(fader);
+        });
+
+        // ── Customer Login ──
+        document.getElementById('customerLoginBtn').addEventListener('click', async function(e) {
+            e.preventDefault();
+            const btn = this;
+            const email = document.getElementById('customerEmail').value.trim();
+            const password = document.getElementById('customerPassword').value;
+
+            if (!email || !password) { alert('Please enter your email and password.'); return; }
+
+            btn.textContent = 'Signing in…';
+            btn.style.opacity = '0.7';
+            btn.style.pointerEvents = 'none';
+
+            const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                alert('Login Failed: ' + error.message);
+                btn.textContent = 'Login as User';
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+                return;
+            }
+
+            localStorage.setItem('userInitial', email.charAt(0).toUpperCase());
+            localStorage.setItem('userRole', 'customer');
+            localStorage.setItem('userEmail', email);
+            window.location.href = 'main.html';
+        });
+
+        // ── Shop Owner Login ──
+        document.getElementById('ownerLoginBtn').addEventListener('click', async function(e) {
+            e.preventDefault();
+            const btn = this;
+            const email    = document.getElementById('ownerEmail').value.trim();
+            const password = document.getElementById('ownerPassword').value;
+            const shopName = document.getElementById('ownerShopName').value.trim();
+
+            if (!shopName || !email || !password) { alert('Please fill in all fields.'); return; }
+
+            btn.textContent = 'Signing in…';
+            btn.style.opacity = '0.7';
+            btn.style.pointerEvents = 'none';
+
+            const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                alert('Login Failed: ' + error.message);
+                btn.textContent = 'Login as Owner';
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+                return;
+            }
+
+            // Save to shop_owners table in Supabase
+            const { error: insertError } = await _supabase.from('shop_owners').insert({
+                shop_name: shopName,
+                email:     email,
+                password:  password
+            });
+
+            if (insertError) {
+                console.warn('Could not save to shop_owners table:', insertError.message);
+            }
+
+            localStorage.setItem('userInitial', email.charAt(0).toUpperCase());
+            localStorage.setItem('userRole', 'owner');
+            localStorage.setItem('userEmail', email);
+            window.location.href = 'owner_dashboard.html';
+        });
+
+    </script>
+</body>
+</html>

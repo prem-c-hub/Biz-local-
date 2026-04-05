@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Local | BIZZ-LOCAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .main-container {
+            padding: 2rem 10%;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1rem 0 2rem;
+            scrollbar-width: none;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-pill {
+            background: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-pill:hover, .category-pill.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .shop-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .shop-img {
+            width: 100%;
+            height: 200px;
+            background: #e2e8f0;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .shop-img::after {
+            content: 'Image Coming Soon';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .shop-details {
+            padding: 1.5rem;
+        }
+
+        .distance-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .shop-details h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+            color: var(--gray-800);
+        }
+
+        .shop-details p {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .shop-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-view {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: opacity 0.2s;
+        }
+
+        .btn-contact {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.75rem;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 4rem 10%;
+            border-radius: 30px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.25rem 1.5rem 1.25rem 3.5rem;
+            border-radius: 15px;
+            border: none;
+            font-size: 1.1rem;
+            font-family: inherit;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                padding: 1rem 5%;
+            }
+            .hero-banner h1 {
+                font-size: 2.5rem !important;
+            }
+            .hero-banner {
+                padding: 3rem 5%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .shop-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-banner h1 {
+                font-size: 2rem !important;
+            }
+            .hero-banner p {
+                font-size: 1.1rem !important;
+            }
+            .search-input {
+                font-size: 1rem;
+                padding: 1rem 1rem 1rem 3rem;
+            }
+            .category-scroll {
+                padding: 0.5rem 0 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo-container">
+            <h2 class="logo-text"><span>BIZZ</span>-<span>LOCAL</span></h2>
+            <span class="tagline">shop nearby</span>
+        </div>
+
+        <ul class="nav-links">
+            <li id="logout"><a href="index.html" style="color: #ef4444; font-weight: 700;">Logout</a></li>
+            <li class="user-avatar-nav">
+                <div class="avatar-circle" id="userAvatar">U</div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        
+        <header class="hero-banner">
+            <h1 style="color: white; margin-bottom: 1rem; font-size: 3rem;">Discover Your Neighborhood</h1>
+            <p style="color: #cbd5e1; font-size: 1.25rem;">Explore shops, medicals, and restaurants within a 2km reach.</p>
+            
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search for 'Grocery', 'Pizza', 'Clinic'...">
+            </div>
+        </header>
+
+        <!-- Category Filters -->
+        <div class="category-scroll">
+            <div class="category-pill active" onclick="filterShops('all', this)"><span>🏢</span> All Shops</div>
+            <div class="category-pill" onclick="filterShops('restaurants', this)"><span>🍽️</span> Restaurants</div>
+            <div class="category-pill" onclick="filterShops('medicals', this)"><span>💊</span> Medicals</div>
+            <div class="category-pill" onclick="filterShops('groceries', this)"><span>🛒</span> Groceries</div>
+            <div class="category-pill" onclick="filterShops('services', this)"><span>💇</span> Services</div>
+            <div class="category-pill" onclick="filterShops('electronics', this)"><span>📱</span> Electronics</div>
+            <div class="category-pill" onclick="filterShops('other', this)"><span>📦</span> Other</div>
+        </div>
+
+        <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--gray-800);">Pick of the Neighborhood (Under 2km)</h2>
+
+        <!-- Shop Grid -->
+        <div class="shop-grid" id="shopGrid">
+            <!-- Restaurants -->
+            <div class="shop-card" data-category="restaurants">
+                <span class="distance-badge">1.2 km</span>
+                <img src="mints_hero.png" alt="Mint's Family Restaurant" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Mint's Family Restaurant</h3>
+                    <p style="color: #16a34a; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">✓ Shop Pick-up &nbsp; ✓ Delivery Available</p>
+                    <p>Enjoy exotic flavours at your doorstep. Special lunch boxes available.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=mints-restaurant" class="btn-view">View Details</a>
+                        <a href="tel:+919594908582" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+            <div class="shop-card" data-category="restaurants">
+                <span class="distance-badge">1.5 km</span>
+                <img src="aadish_hero.png" alt="Aadish Family Restaurant" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Aadish Family Restaurant</h3>
+                    <p style="color: #16a34a; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">✓ Shop Pick-up &nbsp; ✓ Delivery Available</p>
+                    <p>Delicious North Indian, Mughlai and Seafood. A perfect place for family dining.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=aadish" class="btn-view">View Details</a>
+                        <a href="tel:+918591366891" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicals -->
+            <div class="shop-card" data-category="medicals">
+                <span class="distance-badge">0.8 km</span>
+                <img src="wellness_hero.png" alt="Wellness Forever" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Wellness Forever</h3>
+                    <p style="color: #16a34a; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">✓ Shop Pick-up &nbsp; ✓ Delivery Available</p>
+                    <p>24/7 pharmaceutical services, lifestyle store and emergency support.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=wellness-forever" class="btn-view">View Details</a>
+                        <a href="tel:+919152171171" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+            <div class="shop-card" data-category="medicals">
+                <span class="distance-badge">1.1 km</span>
+                <img src="medplus_hero.png" alt="MedPlus" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>MedPlus</h3>
+                    <p style="color: #16a34a; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">✓ Shop Pick-up &nbsp; ✓ Delivery Available</p>
+                    <p>Quality Chemists & Druggists. Delivery and in-store pick up available.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=medplus" class="btn-view">View Details</a>
+                        <a href="tel:+9104067006700" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Groceries -->
+            <div class="shop-card" data-category="groceries">
+                <span class="distance-badge">0.2 km</span>
+                <img src="kk_hero.png" alt="K. K. Jeneral Store" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>K. K. Jeneral Store</h3>
+                    <p>Toys, Stationery, and Household Essentials. One-stop shop in Arjun Wadi.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=kk-general" class="btn-view">View Details</a>
+                        <a href="tel:+919876543210" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+            <div class="shop-card" data-category="groceries">
+                <span class="distance-badge">0.5 km</span>
+                <img src="swagat_hero.png" alt="Swagat General Stores" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Swagat General Stores</h3>
+                    <p>Your daily needs and more. Sweets, ice-creams, and everyday groceries.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=swagat" class="btn-view">View Details</a>
+                        <a href="tel:+9109167443367" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div class="shop-card" data-category="services">
+                <span class="distance-badge">1.9 km</span>
+                <img src="tumbledry_hero.png" alt="Tumbledry Laundry" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Tumbledry Laundry</h3>
+                    <p>Premium laundry and dry cleaning. 25% OFF on your first order!</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=tumbledry" class="btn-view">View Details</a>
+                        <a href="tel:+917677250250" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+            <div class="shop-card" data-category="services">
+                <span class="distance-badge">0.7 km</span>
+                <img src="sahil_hero.png" alt="Sahil Key Maker" class="shop-img" style="height: 200px; width: 100%; object-fit: cover; object-position: top;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Sahil Key Maker</h3>
+                    <p>All types of keys are made here. Specialized in remote keys and lock repair.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=sahil" class="btn-view">View Details</a>
+                        <a href="tel:+917710035644" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Electronics -->
+            <div class="shop-card" data-category="electronics">
+                <span class="distance-badge">1.3 km</span>
+                <img src="reliance_hero.png" alt="Reliance Digital" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Reliance Digital</h3>
+                    <p>India's largest electronics retailer. Latest appliances, gadgets & more.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=reliance" class="btn-view">View Details</a>
+                        <a href="tel:+9108071890057" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+            <div class="shop-card" data-category="electronics">
+                <span class="distance-badge">2.0 km</span>
+                <img src="kailash_hero.png" alt="Kailash Electronics" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Kailash Electronics</h3>
+                    <p>Since 1989. LED TV, Fridge, Mobiles, Laptops & All Appliances.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=kailash" class="btn-view">View Details</a>
+                        <a href="tel:+9108097941632" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other -->
+            <div class="shop-card" data-category="other">
+                <span class="distance-badge">0.2 km</span>
+                <img src="shree_hero.png" alt="Shree Enterprises" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Shree Enterprises</h3>
+                    <p>Printing, Stationery, Gifts & Toys. One-stop shop for all needs.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=shree" class="btn-view">View Details</a>
+                        <a href="tel:+919324304975" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+            <div class="shop-card" data-category="other">
+                <span class="distance-badge">1.8 km</span>
+                <img src="shraddha_hero.png" alt="Shraddha Xerox & Stationery" class="shop-img" style="height: 200px; width: 100%; object-fit: cover;">
+                <div class="shop-details" style="padding-top: 1.5rem;">
+                    <h3>Shraddha Xerox & Stationery</h3>
+                    <p>Xerox, Print, Scanning, Binding, Passport Photo, and all Stationery.</p>
+                    <div class="shop-actions">
+                        <a href="shop_details.html?shop=shraddha" class="btn-view">View Details</a>
+                        <a href="tel:+9108356063606" class="btn-contact">📞</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="padding: 4rem 10%; background: var(--gray-800); color: white; text-align: center;">
+        <p>&copy; 2026 BIZZ-LOCAL. Supporting families and businesses nearby.</p>
+    </footer>
+
+    <script>
+        // Filtering Logic
+        function filterShops(category, element) {
+            // Update active pill
+            const pills = document.querySelectorAll('.category-pill');
+            pills.forEach(pill => pill.classList.remove('active'));
+            element.classList.add('active');
+
+            // Filter cards
+            const cards = document.querySelectorAll('.shop-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Load user initial from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const initial = localStorage.getItem('userInitial');
+            if (initial) {
+                document.getElementById('userAvatar').textContent = initial;
+            }
+        });
+
+        // Reset initial on logout
+        document.getElementById('logout').addEventListener('click', () => {
+            localStorage.removeItem('userInitial');
+        });
+
+        // Search Logic
+        const searchInput = document.querySelector('.search-input');
+        
+        searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.shop-card');
+            
+            // Remove active state from set of pills when typing
+            const pills = document.querySelectorAll('.category-pill');
+            if (query !== '') {
+                pills.forEach(pill => pill.classList.remove('active'));
+            } else {
+                pills.forEach(pill => pill.classList.remove('active'));
+                pills[0].classList.add('active'); // set "All" back to active
+            }
+
+            // Search text synonyms map
+            const synonymMap = {
+                'food': ['restaurants', 'restaurant', 'pizza', 'meal', 'lunch', 'dinner', 'curry', 'biryani', 'oriental'],
+                'toys': ['toys', 'toy', 'kids', 'games', 'stationery', 'groceries', 'other'],
+                'service': ['services', 'service', 'laundry', 'salon', 'repair', 'maker', 'print', 'xerox', 'copy'],
+                'medical': ['medicals', 'medical', 'pharmacy', 'chemist', 'health', 'clinic', 'wellness', 'drug'],
+                'device': ['electronics', 'electronic', 'mobile', 'laptop', 'smartphone', 'tv', 'appliance', 'fridge'],
+                'grocery': ['groceries', 'grocery', 'vegetables', 'fruits', 'mart', 'supermarket']
+            };
+
+            // Expand query with synonyms
+            let searchTerms = [query];
+            for (let key in synonymMap) {
+                // If user types key, or user typed term matches key (e.g. they typed 'food')
+                if (query.includes(key) || key.includes(query) && query.length > 2) {
+                    searchTerms = searchTerms.concat(synonymMap[key]);
+                }
+            }
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                const category = card.getAttribute('data-category').toLowerCase();
+                
+                // Support category matches (e.g., query "restaurant" should show "restaurants")
+                const matchesCategory = searchTerms.some(term => category.includes(term) || term.includes(category));
+                const matchesText = searchTerms.some(term => text.includes(term));
+                
+                if (matchesText || matchesCategory || query === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

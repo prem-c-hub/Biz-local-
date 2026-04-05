@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Details | BIZZ-LOCAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .details-container {
+            padding: 2rem 10%;
+            background: #f8fafc;
+        }
+
+        .shop-hero {
+            position: relative;
+            height: 400px;
+            border-radius: 30px;
+            overflow: hidden;
+            background: #e2e8f0;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+        }
+
+        .hero-overlay h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .delivery-status {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: #22c55e;
+            color: white;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .shop-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-card h2 {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: var(--gray-800);
+            border-bottom: 2px solid var(--gray-100);
+            padding-bottom: 0.75rem;
+        }
+
+        .product-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #f1f5f9;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid var(--gray-100);
+        }
+
+        .contact-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .info-icon {
+            font-size: 1.25rem;
+        }
+
+        .info-text h4 {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .info-text p {
+            margin: 0.25rem 0 0;
+            color: var(--gray-800);
+            font-weight: 500;
+        }
+
+        @media (max-width: 992px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-overlay h1 {
+                font-size: 2rem;
+            }
+            .shop-hero {
+                height: 300px;
+                border-radius: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+            .details-container {
+                padding: 1rem 5%;
+            }
+            .section-card {
+                padding: 1.5rem;
+                border-radius: 15px;
+            }
+            .shop-hero {
+                height: 250px;
+            }
+            .hero-overlay {
+                padding: 2rem;
+            }
+            .hero-overlay h1 {
+                font-size: 1.5rem;
+            }
+            .delivery-status {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo-container">
+            <h2 class="logo-text"><span>BIZZ</span>-<span>LOCAL</span></h2>
+            <span class="tagline">shop nearby</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="main.html">Explore More</a></li>
+            <li id="logout"><a href="index.html" style="color: #ef4444;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="details-container">
+        
+        <!-- Hero Section -->
+        <section class="shop-hero">
+            <img id="shopHeroImg" src="kk_hero.png" alt="Shop storefront" class="hero-img">
+            <div class="hero-overlay">
+                <span class="delivery-status" id="deliveryBadge">✓ Shop Pick-up Available</span>
+                <div id="partnerAppsContainer" style="margin-bottom: 0.75rem;"></div>
+                <h1 id="shopName">K. K. Jeneral Store</h1>
+                <p id="shopHeroTagline">Your local neighborhood hub for toys, stationery, and everyday essentials.</p>
+            </div>
+        </section>
+
+        <div class="details-grid">
+            
+            <!-- Left Side: Main Content -->
+            <div class="shop-content">
+                
+                <!-- About Section -->
+                <section class="section-card">
+                    <h2>About the Shop</h2>
+                    <p id="shopAboutText" style="color: #475569; line-height: 1.8;">
+                        K. K. Jeneral Store is a trusted community shop in the heart of Arjun Wadi. We cater to all your daily needs, from school stationery and notebooks to a wide variety of toys for all ages. Whether you need a quick household item or a gift for a child, we have everything you need, just around the corner.
+                    </p>
+                    <div id="shopTags" style="margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="background: #eff6ff; color: var(--primary); padding: 0.4rem 1rem; border-radius: 5px; font-weight: 600; font-size: 0.85rem;">Toys</span>
+                        <span style="background: #eff6ff; color: var(--primary); padding: 0.4rem 1rem; border-radius: 5px; font-weight: 600; font-size: 0.85rem;">Stationery</span>
+                        <span style="background: #eff6ff; color: var(--primary); padding: 0.4rem 1rem; border-radius: 5px; font-weight: 600; font-size: 0.85rem;">Household</span>
+                        <span style="background: #eff6ff; color: var(--primary); padding: 0.4rem 1rem; border-radius: 5px; font-weight: 600; font-size: 0.85rem;">Gifts</span>
+                    </div>
+                </section>
+
+                <!-- Product Gallery -->
+                <section class="section-card">
+                    <h2>Featured Products</h2>
+                    <div id="shopGallery" class="product-gallery">
+                        <img src="kk_toys.png" alt="Product" class="product-img">
+                        <img src="kk_stationery.png" alt="Product" class="product-img">
+                        <img src="kk_hero.png" alt="Product" class="product-img">
+                        <img src="kk_toys.png" alt="Product" class="product-img">
+                        <img src="kk_stationery.png" alt="Product" class="product-img">
+                        <img src="kk_hero.png" alt="Product" class="product-img">
+                    </div>
+                </section>
+                
+            </div>
+
+            <!-- Right Side: Sidebar Info -->
+            <div class="contact-sidebar">
+                
+                <section class="section-card">
+                    <h2>Quick Info</h2>
+                    
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <div class="info-text">
+                            <h4>Address</h4>
+                            <p id="shopAddress">Arjun Wadi, Near Kismat Salon, Santacruz East, Mumbai 400055</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">📞</span>
+                        <div class="info-text">
+                            <h4>Contact Number</h4>
+                            <p id="shopPhone">+91 98765 43210</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">⏰</span>
+                        <div class="info-text">
+                            <h4>Opening Hours</h4>
+                            <p id="shopHours">08:00 AM - 09:00 PM (Daily)</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">ℹ️</span>
+                        <div class="info-text">
+                            <h4>More Info</h4>
+                            <p><a id="moreInfoLink" href="#" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 700;">View Reviews & More →</a></p>
+                        </div>
+                    </div>
+
+                    <a id="callBtn" href="tel:+919876543210" style="display: block; width: 100%; padding: 1.25rem; font-size: 1.1rem; text-align: center; background: var(--primary); color: white; border-radius: 12px; font-weight: 700; text-decoration: none;">Call Now</a>
+                    <p style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 1rem;">Support your community shops!</p>
+                </section>
+
+                <section class="section-card" style="padding: 1.5rem;">
+                    <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Location Map</h2>
+                    <iframe id="shopMapIframe" width="100%" height="250" frameborder="0" style="border:0; border-radius: 10px;" allowfullscreen loading="lazy"></iframe>
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer style="padding: 4rem 10%; background: var(--gray-800); color: white; text-align: center;">
+        <p>&copy; 2026 BIZZ-LOCAL. Freshness within your reach.</p>
+    </footer>
+
+    <script>
+        const shopData = {
+            'kk-general': {
+                name: "K. K. Jeneral Store",
+                tagline: "Your local neighborhood hub for toys, stationery, and everyday essentials.",
+                image: "kk_hero.png",
+                about: "K. K. Jeneral Store is a trusted community shop in the heart of Arjun Wadi. We cater to all your daily needs, from school stationery and notebooks to a wide variety of toys for all ages. Whether you need a quick household item or a gift for a child, we have everything you need, just around the corner.",
+                tags: ["Toys", "Stationery", "Household", "Gifts"],
+                address: "Arjun Wadi, Near Kismat Salon, Santacruz East, Mumbai 400055",
+                phone: "+91 98765 43210",
+                hours: "08:00 AM - 09:00 PM (Daily)",
+                moreInfoUrl: "https://www.google.com/search?q=K.K.+General+Store+Arjun+Wadi+reviews",
+                gallery: ["kk_toys.png", "kk_stationery.png", "kk_hero.png", "kk_toys.png", "kk_stationery.png", "kk_hero.png"]
+            },
+            'swagat': {
+                name: "Swagat General Stores",
+                tagline: "Your Daily Needs & More. Sweets, Ice-Creams, and Groceries.",
+                image: "swagat_hero.png",
+                about: "Swagat General Stores offers a wide range of daily essentials, groceries, packaged snacks, and desserts. We are a reliable store in Ghansoli Gaon ensuring you get everything you need under one roof.",
+                tags: ["Groceries", "General Store", "Daily Needs", "Snacks"],
+                address: "Shop No 13,Plot No 16 /17, Sector 9, Ghansoli Gaon, Ghansoli, Mumbai, Maharashtra 400701",
+                phone: "09167443367",
+                hours: "Closes at 11:00 PM",
+                moreInfoUrl: "https://www.google.com/search?q=Swagat+General+Stores+Ghansoli+reviews",
+                gallery: ["swagat_hero.png", "swagat_shelves.png", "swagat_dog.png", "swagat_snacks.png", "swagat_desserts.png"]
+            },
+            'aadish': {
+                name: "Aadish Family Restaurant",
+                tagline: "Delicious North Indian, Mughlai and Seafood.",
+                image: "aadish_hero.png",
+                about: "Aadish Family Restaurant is a perfect place for family dining in Ghansoli. We offer a wide variety of North Indian, Mughlai, and specially curated seafood dishes cooked to perfection.",
+                tags: ["North Indian", "Mughlai", "Seafood", "Dining"],
+                address: "Shop no.1,2&3, Neelkanth heights, near Niru CNG Pump, Sector 8, Jijamata Nagar, Ghansoli, Navi Mumbai, Maharashtra 400701",
+                phone: "08591366891",
+                hours: "Closes at 12:00 AM",
+                moreInfoUrl: "https://www.google.com/search?q=Aadish+Family+Restaurant+Ghansoli+reviews",
+                gallery: ["aadish_hero.png", "aadish_featured_1.png", "aadish_featured_2.png", "aadish_featured_3.png", "aadish_featured_4.png", "aadish_featured_5.png"]
+            },
+            'mints-restaurant': {
+                name: "Mint's Family Restaurant",
+                tagline: "Enjoy our exotic flavours at your door step.",
+                image: "mints_hero.png",
+                about: "Welcome to Mint's Family Restaurant, where we bring you the finest Oriental, North Indian, Continental, and Jain food. Experience a warm atmosphere in our Ghansoli outlet or enjoy a hot meal delivered right to your home with our specialized exotic lunch boxes. From savory biryanis to delicate dim sums, we have something to delight every palate.",
+                tags: ["North Indian", "Oriental", "Continental", "Jain Food"],
+                address: "Shop no 16/17, Cloud 36, Geecee Ventures, Sector 11, Ghansoli, Navi Mumbai, Maharashtra 400701",
+                phone: "095949 08582",
+                hours: "11:00 AM - 11:00 PM (Daily)",
+                moreInfoUrl: "https://www.google.com/search?q=Mints+Family+Restaurant+Ghansoli+reviews",
+                gallery: ["mints_hero.png", "mints_lunch.png", "mints_interior.png", "mints_menu.png", "mints_hero.png", "mints_lunch.png"]
+            },
+            'wellness-forever': {
+                name: "Wellness Forever",
+                tagline: "Your 24/7 Chemist & Lifestyle Store.",
+                image: "wellness_hero.png",
+                about: "Wellness Forever is a premier 24/7 lifestyle and pharmacy store in Ghansoli. We offer an extensive range of pharmaceutical products, wellness supplements, personal care items, and everyday essentials. Whether you need emergency medicine at 2 AM or your monthly hygiene supplies, we are always open to serve you.",
+                tags: ["Pharmacy", "Chemist", "Lifestyle", "Wellness"],
+                address: "Shop No 16, Gami Reagan Sunberry, next to Pizza Hut, Sector 8, Jijamata Nagar, Ghansoli, Navi Mumbai, Maharashtra 400701",
+                phone: "091521 71171",
+                hours: "Open 24 Hours (Daily)",
+                moreInfoUrl: "https://www.google.com/search?q=Wellness+Forever+Ghansoli+Sector+8+reviews",
+                gallery: ["wellness_hero.png", "wellness_interior.png", "wellness_hygiene.png", "wellness_medical.png", "wellness_hero.png", "wellness_interior.png"]
+            },
+            'medplus': {
+                name: "MedPlus",
+                tagline: "Quality Chemists & Druggists. Delivery and in-store pick up available.",
+                image: "medplus_hero.png",
+                about: "MedPlus is a trusted pharmacy offering a wide range of genuine medicines, healthcare products, and daily essentials. We provide convenient home delivery as well as an in-store pick-up option.",
+                tags: ["Pharmacy", "Medicine", "Health", "Delivery"],
+                address: "Shop No 1, GF, Juhi Serenity, Plot No 24, Sector 8, Jijamata Nagar, Ghansoli, Navi Mumbai, Maharashtra 400701",
+                phone: "04067006700",
+                hours: "Closes at 11:00 PM",
+                moreInfoUrl: "https://www.google.com/search?q=MedPlus+Ghansoli+Sector+8+reviews",
+                gallery: ["medplus_hero.png", "medplus_interior.png", "medplus_hero.png", "medplus_interior.png"]
+            },
+            'tumbledry': {
+                name: "Tumbledry Laundry",
+                tagline: "Washing | Ironing | Dry Cleaning.",
+                image: "tumbledry_hero.png",
+                about: "Tumbledry is your solution for all laundry and dry cleaning needs in Ghansoli. We provide premium care for your clothes using advanced technology and professional expertise. From everyday washing to delicate dry cleaning, we ensure your clothes come out fresh and clean every time.",
+                tags: ["Laundry", "Dry Clean", "Washing", "Ironing"],
+                address: "Shop No. 10, ltd, Patel Heights CHS, Plot No.15/17, Simplex, Sector 5, Sector-7, Ghansoli, Navi Mumbai, Maharashtra 400701",
+                phone: "076772 50250",
+                hours: "09:00 AM - 09:00 PM (Daily)",
+                moreInfoUrl: "https://www.google.com/search?q=Tumbledry+Laundry+Ghansoli+Sector+5+reviews",
+                gallery: ["tumbledry_hero.png", "tumbledry_interior.png", "tumbledry_promo.png"]
+            },
+            'sahil': {
+                name: "Sahil Key Maker",
+                tagline: "All Types Of Keys Are Making Here.",
+                image: "sahil_hero.png",
+                about: "At Sahil Key Maker, we specialize in high-quality key duplication and lock repair services. We can create keys for homes, offices, and vehicles, including specialized car remotes and smart keys. Available 24 hours to serve your emergency lock needs.",
+                tags: ["Key Maker", "Lock Repair", "Remotes", "Emergency Services"],
+                address: "Shop: 01, Near Bhagwati Eleganza, Agari Chouk, Sector 11, Ghansoli, Navi Mumbai, Maharashtra 400701",
+                phone: "07710035644",
+                hours: "Open 24 Hours",
+                moreInfoUrl: "https://www.google.com/search?q=Sahil+Key+Maker+Ghansoli+Sector+11+reviews",
+                gallery: ["sahil_machine.png", "sahil_keys.png", "sahil_machine2.png", "sahil_remotes.png", "sahil_hero.png"]
+            },
+            'shree': {
+                name: "Shree Enterprises",
+                tagline: "Printing | Stationery | Gift & Toys.",
+                image: "shree_hero.png",
+                about: "Shree Enterprises is your neighborhood hub for all printing and stationery needs in Ghansoli. We offer high-quality Xerox (B&W and Color), scanning, letterhead printing, and business card services. Additionally, we stock a delightful collection of Indian toys, board games, and various household items. We are committed to providing fast and reliable service to the Simplex community.",
+                tags: ["Printing", "Stationery", "Toys", "Xerox"],
+                address: "Bhoomi Parth, Shop No.7, Plot No.14, Opp. Rajiv Gandhi College, Sector-7, Ghansoli, Navi Mumbai, Maharashtra 400701",
+                phone: "93243 04975",
+                hours: "09:00 AM - 10:00 PM (Daily)",
+                moreInfoUrl: "https://www.google.com/search?q=Shree+Enterprises+Ghansoli+Sector+7+reviews",
+                gallery: ["shree_hero.png", "shree_xerox.png", "shree_printer.png", "shree_toys.png"]
+            },
+            'reliance': {
+                name: "Reliance Digital",
+                tagline: "Find the newest electronics, tech and home appliances.",
+                image: "reliance_hero.png",
+                about: "Reliance Digital is India's largest electronics retailer. At our Ghansoli branch, explore a massive collection of smartphones, TVs, kitchen appliances, and home comfort solutions from over 200+ top local and international brands. Enjoy expert advice, live demonstrations and reliable after-sales service right in your neighborhood. Shop pickup + delivery available.",
+                tags: ["Electronics", "Appliances", "Retail", "Mobile"],
+                address: "No 3 to 6, Ground & 1st Flr, Gami Reagan, Sector 8, Jijamata Nagar, Ghansoli, Thane, Navi Mumbai, Maharashtra 400701",
+                phone: "08071890057",
+                hours: "Closes at 10:00 PM",
+                moreInfoUrl: "https://www.google.com/search?q=Reliance+Digital+Ghansoli+Sector+8+reviews",
+                gallery: ["reliance_hero.png", "reliance_interior.png", "reliance_kitchen.png", "reliance_washers.png", "reliance_washers2.png"]
+            },
+            'kailash': {
+                name: "Kailash Electronics",
+                tagline: "Since 1989. LED TV, Fridge, Mobiles, Laptops & More.",
+                image: "kailash_hero.png",
+                about: "Kailash Electronics has been a trusted name in Ghansoli since 1989. We deal in all kinds of electronic appliances including LED TVs, refrigerators, mobiles, laptops, air conditioners, water purifiers, and home theaters. Shop pickup + delivery available for your convenience.",
+                tags: ["Electronics", "Mobiles", "Appliances", "Delivery"],
+                address: "Shop No. 04, Samarth Krupa Apartment, near Old Post Office, Sector 9, Talvali, Ghansoli Gaon, Ghansoli, Navi Mumbai, Maharashtra 400701",
+                phone: "08097941632",
+                hours: "Closes at 10:00 PM",
+                moreInfoUrl: "https://www.google.com/search?q=Kailash+Electronics+Ghansoli+reviews",
+                gallery: ["kailash_hero.png", "kailash_interior.png", "kailash_fridges.png", "kailash_fridges2.png", "kailash_hero.png"]
+            },
+            'shraddha': {
+                name: "Shraddha Xerox & Stationery",
+                tagline: "Color Print | Scanning | Spiral Binding | Stationery.",
+                image: "shraddha_hero.png",
+                about: "Shraddha Xerox & Stationery provides complete document solutions including B&W/Color Xerox, printing, scanning, spiral binding, and passport photos. We also stock a wide variety of office, school, and art stationery including pens, notebooks, folders, and craft supplies.",
+                tags: ["Xerox", "Stationery", "Printing", "Binding"],
+                address: "Pawar Villa, Shivaji Talavpali Road, near Shree Sai Cable Network, Adishakti Nagar, Talvali, Anant Nagar, Ghansoli, Navi Mumbai, Maharashtra 400701",
+                phone: "08356063606",
+                hours: "Closes at 10:00 PM",
+                moreInfoUrl: "https://www.google.com/search?q=Shraddha+Xerox+and+Stationery+Ghansoli+reviews",
+                gallery: ["shraddha_hero.png", "shraddha_shop.png", "shraddha_pens.png", "shraddha_shelves.png", "shraddha_board.png"]
+            }
+        };
+
+        function populateShopDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const shopId = urlParams.get('shop') || 'kk-general';
+            const shop = shopData[shopId];
+
+            if (shop) {
+                // Update text elements
+                document.getElementById('shopName').innerText = shop.name;
+                document.getElementById('shopHeroTagline').innerText = shop.tagline;
+                document.getElementById('shopAboutText').innerText = shop.about;
+                document.getElementById('shopAddress').innerText = shop.address;
+                document.getElementById('shopPhone').innerText = shop.phone;
+                document.getElementById('shopHours').innerText = shop.hours;
+                document.getElementById('moreInfoLink').href = shop.moreInfoUrl;
+                document.getElementById('callBtn').href = `tel:${shop.phone.replace(/\s+/g, '')}`;
+
+                // Update hero image
+                document.getElementById('shopHeroImg').src = shop.image;
+                document.getElementById('shopHeroImg').alt = `${shop.name} storefront`;
+
+                // Update gallery
+                const galleryContainer = document.getElementById('shopGallery');
+                galleryContainer.innerHTML = '';
+                shop.gallery.forEach(imgSrc => {
+                    const img = document.createElement('img');
+                    img.src = imgSrc;
+                    img.alt = "Featured Product";
+                    img.className = 'product-img';
+                    galleryContainer.appendChild(img);
+                });
+
+                // Update delivery badge dynamically
+                const deliveryShops = ['mints-restaurant', 'aadish', 'wellness-forever', 'medplus'];
+                const deliveryBadge = document.getElementById('deliveryBadge');
+                if (deliveryShops.includes(shopId)) {
+                    deliveryBadge.innerHTML = '✓ Shop Pick-up Available &nbsp;|&nbsp; ✓ Delivery Service Available';
+                } else {
+                    deliveryBadge.innerHTML = '✓ Shop Pick-up Available';
+                }
+
+                // Update partner app logos dynamically
+                const partnerAppsContainer = document.getElementById('partnerAppsContainer');
+                partnerAppsContainer.innerHTML = '';
+                if (shopId === 'mints-restaurant' || shopId === 'aadish') {
+                    partnerAppsContainer.innerHTML = '<span style="font-size: 0.9rem; color: #f8fafc; margin-right: 0.5rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Also available on:</span> <span style="background-color: #E23744; color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 800; font-style: italic; font-size: 0.9rem; letter-spacing: -0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">zomato</span>';
+                } else if (shopId === 'wellness-forever' || shopId === 'medplus') {
+                    partnerAppsContainer.innerHTML = '<span style="font-size: 0.9rem; color: #f8fafc; margin-right: 0.5rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Also available on:</span> <span style="background-color: #F8CB46; color: black; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 900; font-size: 0.9rem; letter-spacing: -0.5px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">blinkit</span>';
+                }
+
+                // Update tags
+                const tagsContainer = document.getElementById('shopTags');
+                tagsContainer.innerHTML = '';
+                shop.tags.forEach(tag => {
+                    const span = document.createElement('span');
+                    span.innerText = tag;
+                    span.style.cssText = "background: #eff6ff; color: var(--primary); padding: 0.4rem 1rem; border-radius: 5px; font-weight: 600; font-size: 0.85rem;";
+                    tagsContainer.appendChild(span);
+                });
+
+                // Update Map
+                const mapIframe = document.getElementById('shopMapIframe');
+                const searchQuery = encodeURIComponent(shop.name + ", " + shop.address);
+                mapIframe.src = `https://maps.google.com/maps?q=${searchQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+            }
+        }
+
+        window.onload = populateShopDetails;
+    </script>
+</body>
+</html>
+
